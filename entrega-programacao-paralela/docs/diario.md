@@ -1,16 +1,30 @@
 # Diario de Desenvolvimento
 
-## 01/10/2026 00:00 - C
+> Ajustem datas, horarios e nomes conforme o que cada um realmente fez.
+> Adicionem uma entrada nova a cada sessao de trabalho.
 
-- Criacao inicial dos utilitarios do projeto.
-- Implementacao das assinaturas combinadas em `Util`.
-- Criacao do programa auxiliar `MaiorVetorAproximado`.
-- Preparacao da estrutura inicial da documentacao.
+## 26/11/2026 - em aula - Matheus, Jodu e Guilherme
 
-## 04/10/2026 00:00 - C
+- Leitura e analise do enunciado da Atividade 2 (cliente e servidores).
+- Estudo dos exemplos do professor (1 servidor e N clientes; 1 coordenador e N trabalhadores).
+- Definicao do protocolo de mensagens e do formato dos argumentos do cliente (`host:porta[:peso]`).
 
-- Finalizacao dos arquivos de apoio da parte C.
-- Criacao do testador `TestesOrdenacao` para comparar sequencial e paralelo.
-- Melhoria do `MaiorVetorAproximado` para estimar o limite com mais precisao.
-- Atualizacao do `README` com comandos de compilacao, execucao e testes.
-- Atualizacao do relato com orientacoes para registrar resultados e prints.
+## 26/11/2026 - em aula - Matheus
+
+- Criacao de `Servidor`, `AceitadoraDeConexao` e `SupervisoraDeConexao`.
+- Servidor atende um cliente por vez (`join`) e encerra com `DESATIVAR`.
+- Reaproveitamento das classes de ordenacao paralela da Atividade 1.
+
+## 26/11/2026 - em aula - Guilherme
+
+- Criacao de `Util` do cliente, agora com a classe `Teclado` (pergunta tamanho, modo de preenchimento, vetor digitado ou aleatorio, impressao).
+- Criacao de `Divisor` (partes proporcionais ao peso de cada servidor) e de `EnderecoDeServidor`.
+- Criacao do `README` do projeto.
+
+## 26/11/2026 - em aula - Jodu
+
+- (preencher: mensagens, `Cliente` basico e primeira conversa com um servidor)
+
+## 27/11/2026 a 29/11/2026
+
+- (preencher: varios servidores, uma thread por servidor, merge final, testes em maquinas diferentes, relato final)

@@ -1,20 +1,42 @@
 # Relato
 
-O projeto compara a ordenacao sequencial e paralela de vetores de bytes usando Merge Sort.
-A versao paralela divide o vetor conforme a quantidade de processadores disponiveis, ordena as partes em threads e junta os resultados em rodadas de merge.
-Os testes devem registrar tamanhos diferentes de entrada, tempo da execucao sequencial e tempo da execucao paralela.
-Tambem deve ser executado o programa `MaiorVetorAproximado` com `-Xmx8G` para estimar um vetor grande na maquina usada.
+O projeto distribui a ordenacao de um vetor de `byte` entre varios
+servidores. O cliente cria o vetor, divide em partes proporcionais ao
+poder computacional de cada servidor, envia cada parte a um servidor
+(uma thread do cliente por servidor) e junta as partes ordenadas.
+Cada servidor ordena sua parte em paralelo, com as threads da
+Atividade 1.
+
+## Ambiente dos testes
+
+(preencher com os dados reais)
+
+| Maquina | Papel | Sistema | Processadores | Memoria | Porta |
+| --- | --- | --- | --- | --- | --- |
+| | Cliente | | | | - |
+| | Servidor 1 | | | | |
+| | Servidor 2 | | | | |
 
 ## Resultados
 
-| Tamanho | Sequencial | Paralelo | Observacao |
-| --- | --- | --- | --- |
-| 1.000 | 0.954277 ms | 77.410018 ms | Resultados iguais |
-| 10.000 | 3.364552 ms | 3.09791 ms | Resultados iguais |
-| 100.000 | 33.099215 ms | 29.320116 ms | Resultados iguais |
+(preencher SOMENTE com valores medidos nos testes reais)
+
+| Tamanho | Servidores | Pesos | Tempo | Vetor final ordenado? | Igual ao MergeSort sequencial? |
+| --- | --- | --- | --- | --- | --- |
+| | 1 | | | | |
+| | 2 | | | | |
+| | 3 | | | | |
+
+## Casos de borda testados
+
+- [ ] vetor com 1 elemento
+- [ ] menos elementos do que servidores
+- [ ] vetor digitado a mao
+- [ ] segundo cliente conectando depois que o primeiro terminou
+- [ ] comando `DESATIVAR` com servidor ocioso
+- [ ] servidor fora do ar na hora de conectar
 
 ## Conclusao
 
-Nos testes, o paralelo ficou pior no vetor pequeno porque o custo de criar threads e juntar partes foi maior que o ganho.
-Com vetores maiores, o paralelismo passou a compensar e ficou mais rapido que a versao sequencial.
-O programa `MaiorVetorAproximado` encontrou aproximadamente 1.073.741.824 posicoes com `java -Xmx8G -cp src MaiorVetorAproximado`.
+(preencher a partir dos resultados: ganhou ou perdeu em relacao a um unico servidor,
+em quais tamanhos, e por que - custo de rede e serializacao versus ganho de paralelismo)
