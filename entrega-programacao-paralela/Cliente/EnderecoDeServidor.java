@@ -1,6 +1,6 @@
 // Representa um argumento do CLIENTE no formato host:porta
 // ou host:porta:peso. O peso (poder computacional relativo da
-// maquina do servidor) e opcional e vale 1 quando nao informado.
+// maquina do servidor) é opcional. Se omitido, o cliente consulta o servidor.
 public class EnderecoDeServidor
 {
     private String host;
@@ -12,7 +12,7 @@ public class EnderecoDeServidor
         if (argumento==null)
             throw new Exception ("Argumento ausente");
 
-        String[] partes = argumento.split (":");
+        String[] partes = argumento.split (":", -1);
         if (partes.length<2 || partes.length>3)
             throw new Exception ("Use host:porta ou host:porta:peso");
 
@@ -20,7 +20,7 @@ public class EnderecoDeServidor
         {
             this.host  = partes[0];
             this.porta = Integer.parseInt (partes[1]);
-            this.peso  = (partes.length==3) ? Integer.parseInt (partes[2]) : 1;
+            this.peso  = (partes.length==3) ? Integer.parseInt (partes[2]) : 0;
         }
         catch (NumberFormatException erro)
         {
@@ -33,7 +33,7 @@ public class EnderecoDeServidor
         if (this.porta<1 || this.porta>65535)
             throw new Exception ("Porta invalida");
 
-        if (this.peso<1)
+        if (partes.length==3 && this.peso<1)
             throw new Exception ("O peso deve ser maior que zero");
     }
 
@@ -43,6 +43,6 @@ public class EnderecoDeServidor
 
     public String toString ()
     {
-        return this.host+":"+this.porta+" (peso "+this.peso+")";
+        return this.host+":"+this.porta;
     }
 }

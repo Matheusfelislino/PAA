@@ -10,9 +10,10 @@ public class Util
         for(;;)
         {
             System.out.print ("Quantos elementos tera o vetor? ");
+            String linha = lerLinha ();
             try
             {
-                int tamanho = Teclado.getUmInt ();
+                int tamanho = Integer.parseInt (linha);
                 if (tamanho<=0)
                     throw new Exception ("O tamanho deve ser maior que zero!");
                 return tamanho;
@@ -31,14 +32,9 @@ public class Util
         for(;;)
         {
             System.out.print ("Preencher (1) a mao ou (2) automaticamente? ");
-            String opcao = Teclado.getUmString ();
-
-            if (opcao!=null)
-            {
-                opcao = opcao.trim();
-                if (opcao.equals("1")) return true;
-                if (opcao.equals("2")) return false;
-            }
+            String opcao = lerLinha ();
+            if (opcao.equals("1")) return true;
+            if (opcao.equals("2")) return false;
 
             System.err.println ("Opcao invalida!\n");
         }
@@ -72,9 +68,10 @@ public class Util
             while (!leu)
             {
                 System.out.print ("v["+i+"] = ");
+                String linha = lerLinha ();
                 try
                 {
-                    ret[i] = Teclado.getUmByte ();
+                    ret[i] = Byte.parseByte (linha);
                     leu = true;
                 }
                 catch (Exception erro)
@@ -85,6 +82,14 @@ public class Util
         }
 
         return ret;
+    }
+
+    private static String lerLinha ()
+    {
+        String linha = Teclado.getUmString ();
+        if (linha == null)
+            throw new IllegalStateException ("Entrada encerrada.");
+        return linha.trim ();
     }
 
     // Faz tudo o que o item 2 do enunciado pede antes de conectar:

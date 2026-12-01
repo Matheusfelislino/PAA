@@ -1,66 +1,53 @@
-import java.net.*;
-import java.util.*;
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
 
-public class AceitadoraDeConexao extends Thread
-{
-    private ServerSocket        pedido;
-    private ArrayList<Parceiro> usuarios;
+public class AceitadoraDeConexao extends Thread implements AutoCloseable {
+    private final ServerSocket escuta;
+    private Socket conexaoAtiva;
 
-    public AceitadoraDeConexao
-    (String porta, ArrayList<Parceiro> usuarios)
-    throws Exception
-    {
-        if (porta==null)
-            throw new Exception ("Porta ausente");
-
-        try
-        {
-            this.pedido =
-            new ServerSocket (Integer.parseInt(porta));
-        }
-        catch (Exception  erro)
-        {
-            throw new Exception ("Porta invalida");
-        }
-
-        if (usuarios==null)
-            throw new Exception ("Usuarios ausentes");
-
-        this.usuarios = usuarios;
+    public AceitadoraDeConexao(int porta) throws IOException {
+        escuta = new ServerSocket(porta);
     }
 
-    public void run ()
-    {
-        for(;;)
-        {
-            Socket conexao=null;
-            try
-            {
-                conexao = this.pedido.accept();
-            }
-            catch (Exception erro)
-            {
-                continue;
-            }
+    @Override
+    public void run() {
+        try {
+            while (!escuta.isClosed()) {
+                try (Socket conexao = escuta.accept()) {
+                    synchronized (this) {
+                        if (escuta.isClosed()) {
+                            return;
+                        }
+                        conexaoAtiva = conexao;
+                    }
 
-            SupervisoraDeConexao supervisoraDeConexao=null;
-            try
-            {
-                supervisoraDeConexao =
-                new SupervisoraDeConexao (conexao, usuarios);
+                    SupervisoraDeConexao supervisora = new SupervisoraDeConexao(conexao);
+                    supervisora.start();
+                    supervisora.join();
+                } finally {
+                    synchronized (this) {
+                        conexaoAtiva = null;
+                    }
+                }
             }
-            catch (Exception erro)
-            {} // sei que passei parametros corretos para o construtor
-            supervisoraDeConexao.start();
+        } catch (IOException erro) {
+            if (!escuta.isClosed()) {
+                System.err.println("Erro ao aceitar conexões: " + erro.getMessage());
+            }
+        } catch (InterruptedException erro) {
+            Thread.currentThread().interrupt();
+        }
+    }
 
-            // este servidor atende a um unico cliente por vez:
-            // so volta a aceitar conexoes quando a supervisora terminar
-            try
-            {
-                supervisoraDeConexao.join();
+    @Override
+    public synchronized void close() throws IOException {
+        try {
+            escuta.close();
+        } finally {
+            if (conexaoAtiva != null) {
+                conexaoAtiva.close();
             }
-            catch (InterruptedException erro)
-            {}
         }
     }
 }

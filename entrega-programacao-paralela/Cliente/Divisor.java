@@ -1,9 +1,9 @@
-// Divide o vetor do CLIENTE em partes de tamanho proporcional ao
-// peso (poder computacional) de cada servidor. Como o Coordenador do
-// professor, o ultimo servidor leva o resto da divisao inteira.
+import java.util.Arrays;
+
+// Divide o vetor em fatias proporcionais ao peso de cada servidor.
 public class Divisor
 {
-    // Tamanhos de cada parte: n*peso[i]/soma, e o ultimo leva o resto.
+    // Distribui as sobras pelas maiores partes fracionárias das cotas.
     // Se houver mais servidores do que elementos, alguns recebem 0.
     public static int[] tamanhos (int n, int[] pesos)
     {
@@ -22,14 +22,20 @@ public class Divisor
         }
 
         int[] ret = new int[pesos.length];
-        int   usado=0;
-
-        for (int i=0; i<pesos.length-1; i++)
+        long[] restos = new long[pesos.length];
+        Integer[] ordem = new Integer[pesos.length];
+        int usado = 0;
+        for (int i = 0; i < pesos.length; i++)
         {
-            ret[i] = (int)(((long)n*pesos[i])/soma); // long evita estouro de int
+            long cota = (long) n * pesos[i];
+            ret[i] = (int) (cota / soma);
+            restos[i] = cota % soma;
+            ordem[i] = i;
             usado += ret[i];
         }
-        ret[pesos.length-1] = n-usado;
+        Arrays.sort(ordem, (a, b) -> Long.compare(restos[b], restos[a]));
+        for (int i = 0; i < n - usado; i++)
+            ret[ordem[i]]++;
 
         return ret;
     }
